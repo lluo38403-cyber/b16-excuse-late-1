@@ -1,9 +1,10 @@
-"""Entry generator: The Funniest One-Line Excuse for Being Late.
+"""The funniest one-line excuse for being late - make.fun bounty entry.
 
-One line, at most 120 characters: the funniest excuse for being late.
-The alarm, the bus and the neighbour's goose all walk out at once,
-so the lateness is nobody's fault and everybody's fault at the same time.
-Writes the entry text to /output/entry.txt and prints it.
+The joke works by escalating an ordinary late excuse into something
+absurd: not one thing went wrong, but three unrelated things - an
+alarm, a bus and a neighbour's goose - all walked out together, as if
+they had unionised. One sentence, no setup needed, and the goose
+is the part that makes it land.
 """
 
 import os
@@ -14,15 +15,16 @@ LIMIT = 120
 
 
 def main():
-    text = ENTRY.strip()
+    text = ENTRY
     if not 1 <= len(text) <= LIMIT:
-        raise SystemExit(f"entry is {len(text)} chars, outside 1-{LIMIT}")
+        raise ValueError(f"entry must be 1-{LIMIT} characters, got {len(text)}")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(text)
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(text)
     print(text)
-    print(f"[{len(text)} chars]")
+    print(f"Characters: {len(text)}")
 
 
 if __name__ == "__main__":
